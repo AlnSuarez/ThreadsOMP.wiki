@@ -32,4 +32,4 @@ int main()
 }
 ```
 
-2. ### Area Bajo la curva con Threads [Link del archivo](https://github.com/AlnSuarez/ThreadsOMP/tree/main/PrimerParcial/Actividad1AreaBajoCurva)
+

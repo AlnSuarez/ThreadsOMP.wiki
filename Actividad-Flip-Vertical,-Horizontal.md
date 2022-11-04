@@ -1,7 +1,7 @@
 # Introducción
 Los filtros que se usan en las imágenes son un conjunto de matrices o arreglos que manipulan los pixeles de las mismas, el propósito es que cambie el aspecto visual y que se editen, tal como lo hacen ciertos programas de edición de imágenes.
 
-#Procedimiento
+# Procedimiento
 Primero se declaran las librerías y los métodos que se van a usar.
 
 ```C

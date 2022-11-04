@@ -1,3 +1,3 @@
 # Bienvenido al Wiki de Multiprocesadores
 
-En el lado derecho puedes ver el menú que contiene cada una de las actividades realizadas en el parcial --->
+## [Area bajo la curva threads](https://github.com/AlnSuarez/ThreadsOMP/wiki/Actividad-AreaBajoLaCurvaThreads)

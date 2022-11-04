@@ -89,3 +89,7 @@ void makeOperation(int tipoDeOperacion) {
     }
 }
 ```
+
+
+#Conclusion
+Pudimos observar que las diferentes operaciones tienen diferentes tipos de pesos cuando se trata de ejecución, por así decirlo, son más pesadas y tardan un poco más.

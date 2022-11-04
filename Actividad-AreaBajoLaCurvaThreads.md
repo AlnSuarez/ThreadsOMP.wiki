@@ -1,4 +1,8 @@
-# Actividad Area Bajo La Curva Threads
+# Introducción
+OpenMP es una herramienta de multiprocesamiento muy eficaz, a diferencia de pthreads, este está mucho más automatizado con unas funciones reservadas llamadas pragma, en esta actividad en concreto se usaron pragmas para paralelizar una integral definida.
+
+## Desarrollo/proceso
+
 Primero se declaran las librerias, es importante usar las de OMP
 ```C
 #include <stdio.h>

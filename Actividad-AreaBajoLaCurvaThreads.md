@@ -1,4 +1,4 @@
-# Actividad 2 Area Bajo La Curva Threads
+# Actividad Area Bajo La Curva Threads
 Primero se declaran las librerias, es importante usar las de OMP
 ```C
 #include <stdio.h>
@@ -60,3 +60,8 @@ Finalmente se se suman todos los valores para finalmente tener el valor de 3.141
 }
 
 ```
+
+***
+## RESULTADOS
+
+![Captura desde 2022-11-04 11-46-00](https://user-images.githubusercontent.com/55156534/200041926-841c19ed-36b3-4b36-9e33-ea7cf5a9795f.png)

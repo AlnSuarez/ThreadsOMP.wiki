@@ -93,3 +93,32 @@ void makeOperation(int tipoDeOperacion) {
 
 # Conclusion
 Pudimos observar que las diferentes operaciones tienen diferentes tipos de pesos cuando se trata de ejecución, por así decirlo, son más pesadas y tardan un poco más.
+
+#Resultados
+Estas son las velocidades que se tomaron por operación:
+
+Exponencial
+
+![Captura desde 2022-11-11 08-54-08](https://user-images.githubusercontent.com/55156534/201365660-a9959b3e-56c8-45bf-a965-a285e329b3de.png)
+
+
+Potencia:
+![Captura desde 2022-11-11 08-55-04](https://user-images.githubusercontent.com/55156534/201365809-e692c2d9-b8ec-4c28-88a2-2d72a894882d.png)
+
+Sin
+![Captura desde 2022-11-11 08-55-53](https://user-images.githubusercontent.com/55156534/201365966-9c480af2-b62f-48c6-a611-be47297920a3.png)
+
+
+Cos:
+![Captura desde 2022-11-11 08-56-39](https://user-images.githubusercontent.com/55156534/201366086-092269ea-25cc-46b4-872a-87235ffd110c.png)
+
+sqrt:
+![Captura desde 2022-11-11 08-57-34](https://user-images.githubusercontent.com/55156534/201366265-a8321529-ed62-4d3c-af24-ffe464bef03c.png)
+
+
+sinh:
+![Captura desde 2022-11-11 08-57-58](https://user-images.githubusercontent.com/55156534/201366359-c2559c1d-3e33-49d0-bcc4-e1923eb5fc6c.png)
+
+
+cosh:
+![Captura desde 2022-11-11 08-58-20](https://user-images.githubusercontent.com/55156534/201366422-b645c1b8-f1a3-4ef0-8343-b08f40f1b1bb.png)

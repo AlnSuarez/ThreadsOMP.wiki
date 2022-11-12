@@ -14,6 +14,29 @@ Luego tenemos que ir a el apartado de nueva instancia de VM, dentro de este siti
 Dentro de este apartado se puede modificar el SO que vas a usar, en este caso usaremos Debian GNU/Linux 11 (bullseye) con un tamaño de 10gb
 ![Captura desde 2022-11-12 14-12-18](https://user-images.githubusercontent.com/55156534/201492748-e101b50e-1ec1-4788-a7a1-d13a6463d973.png)
 
+Si quedas satisfecho con los recursos que se te otorgan en la plataforma le podrás dar click en el botón de crear para finalizar la instancia nueva de tu VM que acabas de personalizar.
+
+![Captura desde 2022-11-12 14-14-35](https://user-images.githubusercontent.com/55156534/201492828-c78c7315-1bb4-425a-81e1-962a35b10cae.png)
+
+### Acceso a la maquina virtual creada.
+
+Para poder acceder a la máquina virtual que hemos creado se tiene que dar click  en la sección de compute engine, después de esto ir a el apartado de instancias de VM.
+![Captura desde 2022-11-12 16-07-12](https://user-images.githubusercontent.com/55156534/201496448-a13bbfd4-da8b-4646-ba6f-86fc4bb2679c.png)
+
+Después de esto daremos click en el apartado de SSH en el area donde se encuentra la máquina virtual, lo puedes identificar con el nombre que le asignaste en la configuración.
+![Captura desde 2022-11-12 16-10-12](https://user-images.githubusercontent.com/55156534/201496487-e6c29789-4068-4b74-a9e9-6447f3a6bce1.png)
+
+Al darle click aparecerá una ventana emergente de la terminal con la cual podrás interactuar con tu VM.
+
+![Captura desde 2022-11-12 16-12-24](https://user-images.githubusercontent.com/55156534/201496555-86bb22e9-a223-451c-bd5e-81cab18c19ab.png)
+
+# Programa 1 (Area bajo una curva)
+Tiempo de ejecución en SSH de Maquina Virtual:
+![image](https://user-images.githubusercontent.com/55156534/201496655-145eb46d-6923-4866-9246-d7b20c325c27.png)
+
+Tiempo de ejecución en mi computadora personal
+![image](https://user-images.githubusercontent.com/55156534/201497353-612c25b9-0f46-46f8-92dd-8af8d82b5741.png)
+
 
 
 

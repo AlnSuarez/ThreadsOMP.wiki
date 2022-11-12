@@ -2,6 +2,7 @@ El propósito de este proyecto es comparar los tiempos de procesamiento de dos d
 
 # Pasos para instalar una maquina virtual.
 Primero se tiene que ingresar al sitio [google.cloud.com](google.cloud.com), luego de esto se tiene que presionar el botón de ir a consola.
+
 ![Captura desde 2022-11-12 14-02-15](https://user-images.githubusercontent.com/55156534/201492450-3a417cc0-9494-4543-bca3-6adbb131de51.png)
 
 Estando en el sitio de consola el siguiente paso es crear una VM (Virtual Machine), le daremos click al botón de crear una VM.
@@ -21,9 +22,11 @@ Si quedas satisfecho con los recursos que se te otorgan en la plataforma le podr
 ### Acceso a la maquina virtual creada.
 
 Para poder acceder a la máquina virtual que hemos creado se tiene que dar click  en la sección de compute engine, después de esto ir a el apartado de instancias de VM.
+
 ![Captura desde 2022-11-12 16-07-12](https://user-images.githubusercontent.com/55156534/201496448-a13bbfd4-da8b-4646-ba6f-86fc4bb2679c.png)
 
 Después de esto daremos click en el apartado de SSH en el area donde se encuentra la máquina virtual, lo puedes identificar con el nombre que le asignaste en la configuración.
+
 ![Captura desde 2022-11-12 16-10-12](https://user-images.githubusercontent.com/55156534/201496487-e6c29789-4068-4b74-a9e9-6447f3a6bce1.png)
 
 Al darle click aparecerá una ventana emergente de la terminal con la cual podrás interactuar con tu VM.
@@ -32,10 +35,23 @@ Al darle click aparecerá una ventana emergente de la terminal con la cual podr�
 
 # Programa 1 (Area bajo una curva)
 Tiempo de ejecución en SSH de Maquina Virtual:
+
 ![image](https://user-images.githubusercontent.com/55156534/201496655-145eb46d-6923-4866-9246-d7b20c325c27.png)
 
 Tiempo de ejecución en mi computadora personal
+
 ![image](https://user-images.githubusercontent.com/55156534/201497353-612c25b9-0f46-46f8-92dd-8af8d82b5741.png)
+
+# Programa 2 Arreglo Euler
+
+Tiempo de ejecución en SSH de Maquina Virtual:
+
+![image](https://user-images.githubusercontent.com/55156534/201497759-865a7902-78f2-46b9-acd4-83793002e250.png)
+
+Tiempo de ejecución en mi computadora personal
+
+![image](https://user-images.githubusercontent.com/55156534/201497556-301934e9-6173-4d10-a269-d9b4e451292b.png)
+
 
 
 

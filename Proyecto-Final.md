@@ -81,7 +81,15 @@ Tiempo de ejecución en mi computadora personal
 
 ![Captura desde 2022-11-12 18-21-25](https://user-images.githubusercontent.com/55156534/201499811-c05c2dc4-da70-4079-8940-4e75f918a5ff.png)
 
+# Programa 6 Actividad Actividad Blurring
+Tiempo de ejecución en SSH de Maquina Virtual:
 
+![image](https://user-images.githubusercontent.com/55156534/201500339-80f2d290-f1c2-4110-96f0-14dee84696fc.png)
+
+
+Tiempo de ejecución en mi computadora personal
+
+![image](https://user-images.githubusercontent.com/55156534/201500172-dd11849a-c9f6-46cc-846a-c65b2a400d98.png)
 
 
 

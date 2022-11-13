@@ -53,6 +53,39 @@ Tiempo de ejecución en mi computadora personal
 ![image](https://user-images.githubusercontent.com/55156534/201497556-301934e9-6173-4d10-a269-d9b4e451292b.png)
 
 
+# Programa 3 Operaciones Euler
+Tiempo de ejecución en SSH de Maquina Virtual:
+
+![image](https://user-images.githubusercontent.com/55156534/201498291-4b1b258d-ddee-4ef2-9df7-ba5af5a0b5c5.png)
+
+Tiempo de ejecución en mi computadora personal
+
+![image](https://user-images.githubusercontent.com/55156534/201498161-85f885e0-6487-4291-b2c1-c56961e3dc1d.png)
+
+# Programa 4 Actividad de RGB
+Tiempo de ejecución en SSH de Maquina Virtual:
+
+![image](https://user-images.githubusercontent.com/55156534/201499463-80d42a29-05b3-4b5b-bcf2-44e093da89bb.png)
+
+Tiempo de ejecución en mi computadora personal
+
+![Captura desde 2022-11-12 17-43-28](https://user-images.githubusercontent.com/55156534/201498970-cfcd66b6-8602-4347-91b0-94de39f87a9d.png)
+
+# Programa 5 Actividad Rotar Imagen y filtro ByN
+Tiempo de ejecución en SSH de Maquina Virtual:
+
+![image](https://user-images.githubusercontent.com/55156534/201499865-38d82818-e701-4053-bdd9-01c9e2c9d3da.png)
+
+
+Tiempo de ejecución en mi computadora personal
+
+![Captura desde 2022-11-12 18-21-25](https://user-images.githubusercontent.com/55156534/201499811-c05c2dc4-da70-4079-8940-4e75f918a5ff.png)
+
+
+
+
+
+
 
 
 

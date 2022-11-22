@@ -887,6 +887,12 @@ resultado de imagen 2000 x 1333 px
 
 # Conclusiones
 
+Se puede observar que el multithreading es necesario para mejorar los tiempos de ejecución en cosas que necesitan un procesamiento más eficaz, es de suma importancia para las empresas también que se realicen procesos en paralelo, lpthread y openmp son herramientas eficaces, sólo con la excepción de que openmp funciona como una api que simplifica mucho más las operaciones con comandos sencillos.
+
+También es necesario recalcar que no es eficiente el uso de muchos threads, se tiene que analizar cual es el número optimo para no caer un un uso ilógico de los recursos que tiene la computadora.
+
+Finalmente quiero decir que esta materia es de suma importancia para las personas que usan programación en C, el procesamiento de imágenes o para la eficiencia de programas con el uso de nucleos y hilos.
+
 
 
 

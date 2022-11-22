@@ -133,6 +133,80 @@ Gráfica de 18 hilos
 
 ![image](https://user-images.githubusercontent.com/55156534/203214499-5ace49c1-3cc1-4e09-b773-33f6b5122336.png)
 
+Comparación en tiempos de ejecución:
+Mi computadora:
+
+![image](https://user-images.githubusercontent.com/55156534/203214860-f5843228-5b73-4a5e-9f29-96a1eb092ba0.png)
+
+Máquina Virtual
+
+![image](https://user-images.githubusercontent.com/55156534/203215013-707b3627-b1c0-4c92-9503-7fedb9d7baec.png)
+
+# Actividad 1.4
+
+La siguiente actividad se trata de encontrar el número ideal de threads con los cuales pueda trabajar optimamente el equipo, sabiendo que va a haber un número con el cual se estabilice el tiempo de ejecución sin importar que le aumentemos el número de hilos
+
+Código de la actividad:
+
+```C 
+#include <stdio.h>
+#include <math.h>
+#include <omp.h>
+static long num_pasos = 2000000000; // (2,000,000,000) Definimos número de pasos.
+double paso;
+#define NUM_THREADS 275
+
+void main() 
+{
+    int i, nthreads;
+    double pi, sum[NUM_THREADS], t1, t2, tiempo; // Definimos constantes.
+    paso = 1.0 / num_pasos; // Definimos el paso a evaluar.
+
+    omp_set_num_threads(NUM_THREADS);
+
+    const double startTime = omp_get_wtime();
+    t1 = omp_get_wtime();
+
+    #pragma omp parallel
+    {
+        int i, id, nthrds;
+        double x;
+        
+        id = omp_get_thread_num();
+        // Capturar la etiqueta del thread que está entrando en esa sección del código
+        nthrds = omp_get_num_threads();
+
+        if (id == 0) nthreads = nthrds;
+
+        for (i=id, sum[id]=0.0 ; i < num_pasos; i=i+nthrds)
+        {
+            x = (i + 0.5) * paso; // Definimos el punto a evalar en función.
+            sum[id] += 4.0 / (1.0 + x*x);
+        }
+        printf("ID Thread [%d]  |  Value [%f]\n", id, sum[id]);
+    }
+
+    for (i=0, pi = 0.0; i < nthreads; i++)
+    {
+        pi += sum[i]*paso;
+    }
+
+    t2 = omp_get_wtime();
+    tiempo = t2 - t1;
+    
+    printf("NUM_THREADS = (%d)\n", NUM_THREADS);
+    printf("num pasos = (%d)\n", num_pasos);
+    printf("pi = (%lf)\n", pi);
+    printf("tomo (%lf) segundos\n", tiempo);
+}
+
+```
+
+### Ejecución del programa con mi computadora:
+![image](https://user-images.githubusercontent.com/55156534/203235056-b9346b58-c04b-4f3d-bdbb-5eb96a38f5ef.png)
+
+### Ejecución del programa con la máquina virtual
+
 
 
 

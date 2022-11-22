@@ -33,6 +33,65 @@ Al darle click aparecerá una ventana emergente de la terminal con la cual podr�
 
 ![Captura desde 2022-11-12 16-12-24](https://user-images.githubusercontent.com/55156534/201496555-86bb22e9-a223-451c-bd5e-81cab18c19ab.png)
 
+#Actividad 1.3
+El propósito de esta actividad es ver el orden en el que van saliendo los threads cuando los ejecutas, con el objetivo de visualizar que no todos llegan en el orden que aparentan.
+
+Instruccione de la actividad:
+Ejecutar el código de muestra ("Procesadores multiples en accion") con 3, 6, 9, 12, 15 y 18 threads. Para cada caso, ejecute el programa al menos 15 veces. Realice una gráfica mostrando la forma en cada uno de los threads solicitados atiende el llamado de servicio
+
+
+Código usado para este programa:
+
+```C
+#include <stdio.h>
+#include "omp.h"
+#define NUM_THREADS 3
+
+int main()
+{
+    omp_set_num_threads(NUM_THREADS);
+#pragma omp parallel
+    {
+        int ID = omp_get_thread_num();
+        printf("Procesadores(%d)", ID);
+        printf("Multiples(%d)", ID);
+        printf("EnAccion(%d)", ID);
+
+
+    }
+}
+
+```
+
+
+Ejecución del programa en mi computadora: 
+
+![image](https://user-images.githubusercontent.com/55156534/203211061-3fd5889c-bfc1-4cc8-b681-6ad66967fc3f.png)
+
+
+
+Ejecución del programa en la máquina virtual:
+
+![image](https://user-images.githubusercontent.com/55156534/203210985-0acb871d-5ad9-4a9a-b225-f238f7060440.png)
+
+Tabla de ejecuciones en mi computadora:
+
+![image](https://user-images.githubusercontent.com/55156534/203211400-db8f3d8b-353e-466e-8242-574f3029c1d4.png)
+
+Gráfica de las tareas que llegaron primero con 3 threads:
+
+![image](https://user-images.githubusercontent.com/55156534/203211537-3e6169b4-1d74-4a82-b1dc-338991546a01.png)
+
+Gráfica con 6 hilos
+
+![image](https://user-images.githubusercontent.com/55156534/203211607-777ea727-5b31-4470-9a96-f57eca4deeaa.png)
+
+Gráfica con 9 hilos
+
+
+
+
+
 # Programa 1 (Area bajo una curva)
 Tiempo de ejecución en SSH de Maquina Virtual:
 

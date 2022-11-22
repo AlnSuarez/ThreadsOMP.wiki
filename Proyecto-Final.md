@@ -206,6 +206,20 @@ void main()
 ![image](https://user-images.githubusercontent.com/55156534/203235056-b9346b58-c04b-4f3d-bdbb-5eb96a38f5ef.png)
 
 ### Ejecución del programa con la máquina virtual
+![image](https://user-images.githubusercontent.com/55156534/203235877-533058e1-ebe7-41cf-9426-00928283678e.png)
+
+### Número de threads que fueron usados
+
+| Número de threads | tiempo |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
 
 
 

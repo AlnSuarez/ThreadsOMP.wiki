@@ -33,7 +33,7 @@ Al darle click aparecerá una ventana emergente de la terminal con la cual podr�
 
 ![Captura desde 2022-11-12 16-12-24](https://user-images.githubusercontent.com/55156534/201496555-86bb22e9-a223-451c-bd5e-81cab18c19ab.png)
 
-#Actividad 1.3
+# Actividad 1.3
 El propósito de esta actividad es ver el orden en el que van saliendo los threads cuando los ejecutas, con el objetivo de visualizar que no todos llegan en el orden que aparentan.
 
 Instruccione de la actividad:
@@ -87,6 +87,53 @@ Gráfica con 6 hilos
 ![image](https://user-images.githubusercontent.com/55156534/203211607-777ea727-5b31-4470-9a96-f57eca4deeaa.png)
 
 Gráfica con 9 hilos
+
+![image](https://user-images.githubusercontent.com/55156534/203213765-77be98df-ceef-45fe-bfc2-7959af85fbe4.png)
+
+Gráfica con 12 hilos
+
+![image](https://user-images.githubusercontent.com/55156534/203213801-ac79c8c9-dbeb-4a46-9516-4af26a2081fe.png)
+
+
+Gráfica con 15 hilos
+
+![image](https://user-images.githubusercontent.com/55156534/203213904-e0f505ab-5d77-4352-a6f5-7eb631ccf96e.png)
+
+Gráfica con 18 hilos
+
+![image](https://user-images.githubusercontent.com/55156534/203213926-a5346215-9976-4622-ba21-1c1a0c1c0843.png)
+
+
+Tabla de ejecuciones en la Máquina virtual
+
+![image](https://user-images.githubusercontent.com/55156534/203214022-b2b8bfd8-cb0f-4371-b037-3797e8a30952.png)
+
+
+Gráfica  de 3 hilos
+
+![image](https://user-images.githubusercontent.com/55156534/203214169-01d9a9bf-4e8d-48d9-8e94-fcb03fb459fa.png)
+
+Gráfica  de 6 hilos
+
+![image](https://user-images.githubusercontent.com/55156534/203214251-5cad3a23-0ec4-4361-9588-4e008828cba8.png)
+
+Gráfica de 9 hilos
+
+![image](https://user-images.githubusercontent.com/55156534/203214313-a2aa4117-8693-440e-9689-9edd231da4c5.png)
+
+Gráfica de 12 hilos 
+
+![image](https://user-images.githubusercontent.com/55156534/203214370-9494466c-9ace-43df-b211-932ad622b3d3.png)
+
+Gráfica de 15 hilos
+
+![image](https://user-images.githubusercontent.com/55156534/203214463-b210478d-1844-4881-b30a-b086e334e368.png)
+
+Gráfica de 18 hilos
+
+![image](https://user-images.githubusercontent.com/55156534/203214499-5ace49c1-3cc1-4e09-b773-33f6b5122336.png)
+
+
 
 
 

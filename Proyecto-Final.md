@@ -256,6 +256,108 @@ Gráfica de los tiempos que fueron medidos con la máquina virtual
 
 El propósito de este código es analizar cuales son los tiempos de ejecución que podrían generar cada una de las operaciones aritmeticas.
 
+Código usado para realizar esta actividad:
+ 
+```C
+
+#include <stdio.h>
+#include <omp.h>
+#include <math.h>
+
+// Es el numero de threads
+#define NUM_THREADS 6
+// El paso
+#define N 2500000 
+
+
+FILE *fptr;
+
+//Se declara la funcion
+void makeOperation(int tipoDeOperacion);
+
+static double w0 = 0.5, a = 0, b = 2;
+static double h, t[N], w[N], ab;
+int i, id;
+
+int main() {
+    omp_set_num_threads(NUM_THREADS);
+
+    fptr=fopen("Euler_n_0.txt","w");
+
+    printf("\nNumero de pasos: %d \n", N);
+    fprintf(fptr, "Datos que encuentra el metodo de Euler (variable ind.\t variable dep.\t numero de thread).\n");
+
+    double t1, t2, f_time; 
+
+    const double startTime = omp_get_wtime();
+    t1 = omp_get_wtime();
+
+    #pragma omp parallel
+    {
+        #pragma omp sections
+        {
+            #pragma omp section
+                makeOperation(7);
+        }
+    }
+    t2 = omp_get_wtime();
+    f_time = t2 - t1;
+    for(i=0; i<N; i++)
+    {
+        fprintf(fptr, "%f\t %f\n", t[i], w[i]);
+    }
+
+    fclose(fptr);
+
+    printf("tomo (%lf) segundos\n", f_time);
+}
+
+
+// Metodo para realizar las operaciones
+void makeOperation(int tipoDeOperacion) {
+    id = omp_get_thread_num();
+    printf("ID Thread [%d]\n", id);
+    // fprintf(fptr, "%f\t\n", a);
+    h = (b-a) / N;
+    w[0] = w0;
+    t[0] = a;
+    
+    for(i=0; i<N; i++) 
+    {
+        t[i] = a + (h*i);
+        switch (tipoDeOperacion)
+        {
+            case 1: 
+                w[i] = exp((w[i-1]+h)*(1+t[i-1]*(t[i-1]-w[i-1])));
+                // printf("w[%d][%f]\n", id, w[i]);
+                break;
+            case 2:
+                w[i] = w[i-1]+h*(1+t[i-1]*pow(t[i-1]-w[i-1], 2));
+                break;
+            case 3:
+                w[i] = sin(w[i-1]+h*(1+t[i-1]*t[i-1]-w[i-1]));
+                break;
+            case 4:
+                w[i] = cos(w[i-1]+h*(1+t[i-1]*t[i-1]-w[i-1]));
+                break;
+            case 5:
+                w[i] = sqrt(w[i-1]+h*(1+t[i-1]*t[i-1]-w[i-1]));
+                break;
+            case 6:
+                w[i] = sinh(w[i-1]+h*(1+t[i-1]*t[i-1]-w[i-1]));
+                break;
+            case 7:
+                w[i] = cosh(w[i-1]+h*(1+t[i-1]*t[i-1]-w[i-1]));
+                break;
+            default:
+                w[i]=w[i-1]+h*(1+t[i-1]*t[i-1]-w[i-1]);
+                break;
+        }
+    }
+}
+
+```
+
 Para este proceso se hará la ejecución de las operaciones pow, sin, cos, sqrt, sinh, cosh, y finalmente el de multiplicación
 
 ### Pruebas de tiempos para la ejecución de los operadores en la máquina virtual
@@ -297,6 +399,52 @@ Sin
 ![image](https://user-images.githubusercontent.com/55156534/203345707-5f666b2a-f751-4863-bec2-6ec515c22ea5.png)
 
 Cos
+
+![image](https://user-images.githubusercontent.com/55156534/203345869-384715b7-e7b0-47d9-829b-c836065e5745.png)
+
+Sqrt
+
+![image](https://user-images.githubusercontent.com/55156534/203345956-df1145fb-a49c-419d-a299-b8ffe27c3610.png)
+
+
+Sinh
+![image](https://user-images.githubusercontent.com/55156534/203346026-8be7c132-d590-471b-b579-9eb0a53f4c3c.png)
+
+Cosh
+
+![image](https://user-images.githubusercontent.com/55156534/203346090-93d4e17f-17f6-45c9-bc23-57ad01925d35.png)
+
+
+Tabla de tiempos para operaciones en máquina virtual
+
+
+| Operacion | Tiempo |
+| ------------- | ------------- |
+| Pow | 0.089345 |
+| Sin  | 0.079895  |
+| Cos | 0.073691 |
+| Sqrt  | 0.077121 |
+| Sinh | 0.079116  |
+| Cosh  | 0.074882  |
+
+
+
+Finalmente se compararon con las operaciones que fueron realizadas por otros compañeros:
+
+| VM Alan | Tiempo | VM Anthony | VM Fernando |
+| ------------- | ------------- | ------------- | ------------- |
+| Pow | 0.089345 | 0.318341s | 0.327s |
+| Sin  | 0.079895  | 0.312136s |  0.223s |
+| Cos | 0.073691 | 0.312169s | 0.196s |
+| Sqrt  | 0.077121 | 0.220334s | 0.13 |
+| Sinh | 0.079116  | 0.312642s | 0 |
+| Cosh  | 0.074882  | 0.232288s | 0 |
+
+
+Como podemos observar, las principales diferencias son que las computadores usaron un diferente número de hilos.
+
+
+
 
 
 

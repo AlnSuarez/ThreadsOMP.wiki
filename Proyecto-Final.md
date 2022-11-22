@@ -230,44 +230,80 @@ Estos tiempos fueron medidos con mi computadora
 
 Podemos observar que el número más bajo se encuentran a los 100 threads, aunque en la gráfica podemos empezar a notar que se empieza a estabilizar el tiempo con respecto a los hilos
 
-Estos tiempos fueron medidos con la máquina virtual
+Estos tiempos fueron medidos con la máquina virtual y la comparación con otros equipos de compañeros de clases
 
-| Número de threads VM | tiempo | Threads Compu Alan | tiempo | 
-| ------------- | ------------- | ------------- | ------------- |
-| 10  | 12.37  | 10  | 32.491  |
-| 20  | 11.69  | 20  | 5.156  |
-| 30  | 11.69  | 30  | 3.798  |
-| 40  | 10.92  | 40  | 4.591  |
-| 50  | 10.02  | 50  | 3.55  |
-| 60  | 10.10  | 60  | 3.448  |
-| 70  | 10.10  | 70  | 3.283  |
-| 80  | 10.11  | 80  | 3.073  |
-| 90  | 10.10  | 90  | 3.265  |
-| 100  | 10.101  | 100  | 2.931  |
+| Número de threads VM | tiempo | Threads Compu Alan | tiempo | Anthony | Tiempo | Fer | Tiempo
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| 10  | 12.37  | 10  | 32.491  | 10 | 18.26 | 16.77 | 11.394 |
+| 20  | 11.69  | 20  | 5.156  | 20 | 19.07 | 10.96 | 8.564 |
+| 30  | 11.69  | 30  | 3.798  | 50 | 16.77 | 6.34 | 5.337 |
+| 40  | 10.92  | 40  | 4.591  | 75 | 16.39 | 5.47 | 4.155 |
+| 50  | 10.02  | 50  | 3.55  | 100 | 16.57 | 5.1 | 4.014 |
+| 60  | 10.10  | 60  | 3.448  | 125 | 16.44 | 4.64 | 3.787 |
+| 70  | 10.10  | 70  | 3.283  | 150 | 16.52 | 4.81 | 3.944|
+| 80  | 10.11  | 80  | 3.073  | 175 | 16.63 | 4.09 | 4.004 |
+| 90  | 10.10  | 90  | 3.265  | 200 | 16.45 | 4.54 | 4.167 |
+| 100  | 10.101  | 100  | 2.931  | 225 | 16.6 | 4.23 | 0 |
 
-
-
-
-| Número de threads Anthony | tiempo | Threads Compu Fernando | tiempo | 
-| ------------- | ------------- | ------------- | ------------- | 
-| 10 | 18.26 | 16.77 | 11.394 |
-| 20 | 19.07 | 10.96 | 8.564 |
-| 50 | 16.77 | 6.34 | 5.337 |
-| 75 | 16.39 | 5.47 | 4.155 |
-| 100 | 16.57 | 5.1 | 4.014 |
-| 125 | 16.44 | 4.64 | 3.787 |
-| 150 | 16.52 | 4.81 | 3.944|
-| 175 | 16.63 | 4.09 | 4.004 |
-| 200 | 16.45 | 4.54 | 4.167 |
-| 225 | 16.6 | 4.23 | 0 |
-| 250 | 16.64 | 4.25|  0  |
-
-
+Gráfica comparativa entre dispositivos, la linea de color naranja es mía, la de color azul es de Anthony y la amarilla es de Fernando, con respecto al número de threads y el tiempo a ejecutar
 
 
 Gráfica de los tiempos que fueron medidos con la máquina virtual 
 
 ![image](https://user-images.githubusercontent.com/55156534/203244621-087d4e99-7da6-48a1-8c75-6a07e88982d3.png)
+
+# Actividad 1.5
+
+El propósito de este código es analizar cuales son los tiempos de ejecución que podrían generar cada una de las operaciones aritmeticas.
+
+Para este proceso se hará la ejecución de las operaciones pow, sin, cos, sqrt, sinh, cosh, y finalmente el de multiplicación
+
+### Pruebas de tiempos para la ejecución de los operadores en la máquina virtual
+Tiempos para Pow
+
+![image](https://user-images.githubusercontent.com/55156534/203260123-45d7e62f-ddf4-4648-a02c-d0d83d4b98a7.png)
+
+Tiempos para sin
+
+![image](https://user-images.githubusercontent.com/55156534/203260236-76f8f658-099d-46d0-a185-86ca68caa3e6.png)
+
+tiempos para cos
+
+![image](https://user-images.githubusercontent.com/55156534/203260266-5c092634-9ea1-4bc6-bade-7c3ad3ac18ae.png)
+
+Tiempos para sqrt
+ 
+![image](https://user-images.githubusercontent.com/55156534/203260392-cb47c868-6942-48bb-b392-d59b2aa632bf.png)
+
+Tiempos para cosh
+![image](https://user-images.githubusercontent.com/55156534/203260465-bc5c82f0-7cbe-4443-bd45-573d2ca72d9f.png)
+
+| Operacion | Tiempo |
+| ------------- | ------------- |
+| Pow | 0.1487  |
+| Sin  | 0.083  |
+| Cos | 0.076  |
+| Sqrt  | 0.074  |
+| Sinh | 0.072  |
+| Cosh  | 0.082  |
+
+Tiempos de ejecuciones para la máquina virtual
+
+Pow
+
+![image](https://user-images.githubusercontent.com/55156534/203345650-741ec66e-a9ba-4568-8a2e-e39e9619fd64.png)
+
+Sin
+![image](https://user-images.githubusercontent.com/55156534/203345707-5f666b2a-f751-4863-bec2-6ec515c22ea5.png)
+
+Cos
+
+
+
+
+
+
+
 
 
 

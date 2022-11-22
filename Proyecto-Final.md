@@ -208,18 +208,71 @@ void main()
 ### Ejecución del programa con la máquina virtual
 ![image](https://user-images.githubusercontent.com/55156534/203235877-533058e1-ebe7-41cf-9426-00928283678e.png)
 
-### Número de threads que fueron usados
+### Tabla de threads para seleccionar hilos óptimos
+Estos tiempos fueron medidos con mi computadora
 
-| Número de threads | tiempo |
+| Threads Compu Alan | tiempo |
 | ------------- | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
+| 10  | 32.491  |
+| 20  | 5.156  |
+| 30  | 3.798  |
+| 40  | 4.591  |
+| 50  | 3.55  |
+| 60  | 3.448  |
+| 70  | 3.283  |
+| 80  | 3.073  |
+| 90  | 3.265  |
+| 100  | 2.931  |
+
+### Gráfica de los hilos con respecto a el tiempo de ejecución
+
+![image](https://user-images.githubusercontent.com/55156534/203237486-c7ab955b-3aec-411e-b774-b54fada6443c.png)
+
+Podemos observar que el número más bajo se encuentran a los 100 threads, aunque en la gráfica podemos empezar a notar que se empieza a estabilizar el tiempo con respecto a los hilos
+
+Estos tiempos fueron medidos con la máquina virtual
+
+| Número de threads VM | tiempo | Threads Compu Alan | tiempo | 
+| ------------- | ------------- | ------------- | ------------- |
+| 10  | 12.37  | 10  | 32.491  |
+| 20  | 11.69  | 20  | 5.156  |
+| 30  | 11.69  | 30  | 3.798  |
+| 40  | 10.92  | 40  | 4.591  |
+| 50  | 10.02  | 50  | 3.55  |
+| 60  | 10.10  | 60  | 3.448  |
+| 70  | 10.10  | 70  | 3.283  |
+| 80  | 10.11  | 80  | 3.073  |
+| 90  | 10.10  | 90  | 3.265  |
+| 100  | 10.101  | 100  | 2.931  |
+
+
+
+
+| Número de threads Anthony | tiempo | Threads Compu Fernando | tiempo | 
+| ------------- | ------------- | ------------- | ------------- | 
+10 | 18.26 | 16.77 | 11.394
+20 | 19.07 | 10.96 | 8.564
+50 | 16.77 | 6.34 | 5.337
+75 | 16.39 | 5.47 | 4.155
+100 | 16.57 | 5.1 | 4.014
+125 | 16.44 | 4.64 | 3.787
+150 | 16.52 | 4.81 | 3.944
+175 | 16.63 | 4.09 | 4.004
+200 | 16.45 | 4.54 | 4.167
+225 | 16.6 | 4.23 |  
+250 | 16.64 | 4.25
+
+
+
+
+Gráfica de los tiempos que fueron medidos con la máquina virtual 
+
+![image](https://user-images.githubusercontent.com/55156534/203244621-087d4e99-7da6-48a1-8c75-6a07e88982d3.png)
+
+
+
+
+
 
 
 

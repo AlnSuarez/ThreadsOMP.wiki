@@ -653,19 +653,21 @@ Finalmente ya se puede ejecutar el programa:
 
 ![image](https://user-images.githubusercontent.com/55156534/203353179-9626733e-b00a-4937-8f44-1608c5f71564.png)
 
+Para visualizar los documentos realizados se tiene que ir al apartado de descargar archivo y poner la ruta absoluta del archivo:
+
+![image](https://user-images.githubusercontent.com/55156534/203359114-e8812622-97a4-49cc-a34f-8eff6b510504.png)
+
+Resultado de la descarga de una imagen
+
+![image](https://user-images.githubusercontent.com/55156534/203359440-57cc1706-1094-4b7a-8da5-866ffd36c0e8.png)
 
 
+Resultados de la imágen procesada:
+
+![image](https://user-images.githubusercontent.com/55156534/203359931-b6a7c085-a8ea-4a14-8734-5718a9352ab2.png)
 
 
-
-
-
-
-
-
-
-
-
+![image](https://user-images.githubusercontent.com/55156534/203360464-e28fd39c-440c-4418-a076-d559f2fcad65.png)
 
 
 ### Conclusión
@@ -681,6 +683,213 @@ Imagenes filtradas por el computador personal
 
 ![img1_dd](https://user-images.githubusercontent.com/55156534/200088952-3584a94e-3ba3-4151-ac96-e40c4beed8eb.jpeg)
 ![img2_dd](https://user-images.githubusercontent.com/55156534/200088956-c7671c07-3155-4677-ae35-c423edf4a058.jpeg)
+
+
+# Actividad 2.2
+
+El propósito de este código es poder realizar blurring de múltiples imágenes, además de hacer multithreading
+
+código del programa a usar:
+
+```C
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <omp.h>
+
+#define NUM_THREADS 6
+void flipHorizontal();
+
+void flipVertical();
+
+int main()
+{
+
+  double start;
+  double end;
+  start = omp_get_wtime();
+
+  omp_set_num_threads(NUM_THREADS);
+  flipHorizontal();
+  flipVertical();
+
+
+  end = omp_get_wtime();
+  printf("Work took %f seconds\n", end - start);
+  return 0;
+}
+
+void flipVertical()
+{
+  FILE *image, *outputImage, *lecturas;
+  int row, col;
+  image = fopen("6.bmp", "rb");        // Imagen original a transformar
+  outputImage = fopen("img1_dd.bmp", "wb"); // Imagen transformada
+  long ancho;
+  int counter = 0;
+  long alto;
+  unsigned char r, g, b, Pixel, Pixel1, Pixel2, Pixel3; // Pixel
+  // unsigned char* ptr;
+  unsigned char xx[54];
+
+  for (int i = 0; i < 54; i++)
+  {
+    xx[i] = fgetc(image);
+    fputc(xx[i], outputImage); // Copia cabecera a nueva imagen
+  }
+
+  ancho = (long)xx[20] * 65536 + (long)xx[19] * 256 + (long)xx[18];
+  alto = (long)xx[24] * 65536 + (long)xx[23] * 256 + (long)xx[22];
+  printf("largo img %li\n", alto);
+  printf("ancho img %li\n", ancho);
+
+
+  // Guardar imagen en una matriz
+  unsigned char mat[ancho * 3][alto];
+
+
+#pragma omp for schedule(static)
+  for (row = 0; row < alto; row++)
+  {
+    for (col = 0; col < ancho * 3; col = col + 3)
+    {
+      b = fgetc(image);
+      g = fgetc(image);
+      r = fgetc(image);
+
+      unsigned char pixel = 0.21 * r + 0.72 * g + 0.07 * b;
+
+      mat[col][row] = pixel;
+      mat[col + 1][row] = pixel;
+      mat[col + 2][row] = pixel;
+    }
+  }
+
+
+
+#pragma omp for schedule(static) 
+  for (row = alto; row > 0; row--)
+  {
+    for (col = 0; col < ancho * 3; col++)
+    {
+      Pixel = mat[col][row];
+      fputc(Pixel, outputImage);
+      counter++;
+    }
+  }
+
+  printf("%d\n", counter);
+
+  fclose(image);
+  fclose(outputImage);
+
+}
+
+void flipHorizontal()
+{
+  FILE *image, *outputImage, *lecturas;
+  int row, col;
+  image = fopen("6.bmp", "rb");        // Imagen original a transformar
+  outputImage = fopen("img2_dd.bmp", "wb"); // Imagen transformada
+  long ancho;
+  int counter = 0;
+  long alto;
+  unsigned char r, g, b, Pixel, Pixel1, Pixel2, Pixel3; // Pixel
+  // unsigned char* ptr;
+  unsigned char xx[54];
+  for (int i = 0; i < 54; i++)
+  {
+    xx[i] = fgetc(image);
+    fputc(xx[i], outputImage); // Copia cabecera a nueva imagen
+  }
+  ancho = (long)xx[20] * 65536 + (long)xx[19] * 256 + (long)xx[18];
+  alto = (long)xx[24] * 65536 + (long)xx[23] * 256 + (long)xx[22];
+  printf("largo img %li\n", alto);
+  printf("ancho img %li\n", ancho);
+
+  unsigned char threshold = 100;
+
+  // Guardar imagen en una matriz
+  unsigned char mat[ancho * 3][alto];
+
+#pragma omp for schedule(static) 
+  for (row = 0; row < alto; row++)
+  {
+    for (col = 0; col < ancho * 3; col = col + 3)
+    {
+      b = fgetc(image);
+      g = fgetc(image);
+      r = fgetc(image);
+
+      unsigned char pixel = 0.21 * r + 0.72 * g + 0.07 * b;
+
+      mat[col][row] = pixel;
+      mat[col + 1][row] = pixel;
+      mat[col + 2][row] = pixel;
+    }
+  }
+
+#pragma omp for schedule(static) 
+  for (row = 0; row < alto; row++)
+  {
+    for (col = ancho * 3; col > 0; col--)
+    {
+      Pixel = mat[col][row];
+      fputc(Pixel, outputImage);
+      counter++;
+    }
+  }
+
+  printf("%d\n", counter);
+
+  fclose(image);
+  fclose(outputImage);
+}
+
+
+
+```
+
+
+Ejecución de los programas en computadora personal con una imágen de entrada de 2000 x 1333 px:
+
+![image](https://user-images.githubusercontent.com/55156534/203366616-51de6a46-b6c3-4c6f-b37f-ea3c6e273a3b.png)
+
+Ejecución de los programas en VM con una imágen de entrada de 2000 x 1333 px:
+
+![image](https://user-images.githubusercontent.com/55156534/203367517-bbb32701-1df4-4998-9ee8-29698fc25386.png)
+
+Los archivos resultantes fueron los siguientes:
+
+![image](https://user-images.githubusercontent.com/55156534/203367882-8b66d7f9-e3e8-427b-8b10-0215f6661114.png)
+
+
+descarga de imágenes con VM
+Primero se tiene que poner el path absoluto de las imágenes a descargar
+
+![image](https://user-images.githubusercontent.com/55156534/203371443-69e23ddc-3d98-4f9d-b1b9-18b63ba8cbd1.png)
+
+imágen descargada:
+![image](https://user-images.githubusercontent.com/55156534/203372306-6ced3e85-749b-4ac5-a03f-00ac7e1ea92e.png)
+
+
+
+Resultado de los gifs generados:
+
+resultado de imagen 700 x 700 px
+
+![perrito200px](https://user-images.githubusercontent.com/55156534/203364777-73f384f8-8100-4552-801a-f879365388ea.gif)
+
+resultado de imagen 2000 x 1333 px
+
+![71r3nn](https://user-images.githubusercontent.com/55156534/203364352-ecb7ba82-e37e-4e09-9a98-6758f2d1787d.gif)
+
+
+# Conclusiones
+
+
+
+
 
 
 
@@ -704,71 +913,6 @@ Imagenes filtradas por el computador personal
 
 
 
-
-
-
-
-
-
-
-
-# Programa 1 (Area bajo una curva)
-Tiempo de ejecución en SSH de Maquina Virtual:
-
-![image](https://user-images.githubusercontent.com/55156534/201496655-145eb46d-6923-4866-9246-d7b20c325c27.png)
-
-Tiempo de ejecución en mi computadora personal
-
-![image](https://user-images.githubusercontent.com/55156534/201497353-612c25b9-0f46-46f8-92dd-8af8d82b5741.png)
-
-# Programa 2 Arreglo Euler
-
-Tiempo de ejecución en SSH de Maquina Virtual:
-
-![image](https://user-images.githubusercontent.com/55156534/201497759-865a7902-78f2-46b9-acd4-83793002e250.png)
-
-Tiempo de ejecución en mi computadora personal
-
-![image](https://user-images.githubusercontent.com/55156534/201497556-301934e9-6173-4d10-a269-d9b4e451292b.png)
-
-
-# Programa 3 Operaciones Euler
-Tiempo de ejecución en SSH de Maquina Virtual:
-
-![image](https://user-images.githubusercontent.com/55156534/201498291-4b1b258d-ddee-4ef2-9df7-ba5af5a0b5c5.png)
-
-Tiempo de ejecución en mi computadora personal
-
-![image](https://user-images.githubusercontent.com/55156534/201498161-85f885e0-6487-4291-b2c1-c56961e3dc1d.png)
-
-# Programa 4 Actividad de RGB
-Tiempo de ejecución en SSH de Maquina Virtual:
-
-![image](https://user-images.githubusercontent.com/55156534/201499463-80d42a29-05b3-4b5b-bcf2-44e093da89bb.png)
-
-Tiempo de ejecución en mi computadora personal
-
-![Captura desde 2022-11-12 17-43-28](https://user-images.githubusercontent.com/55156534/201498970-cfcd66b6-8602-4347-91b0-94de39f87a9d.png)
-
-# Programa 5 Actividad Rotar Imagen y filtro ByN
-Tiempo de ejecución en SSH de Maquina Virtual:
-
-![image](https://user-images.githubusercontent.com/55156534/201499865-38d82818-e701-4053-bdd9-01c9e2c9d3da.png)
-
-
-Tiempo de ejecución en mi computadora personal
-
-![Captura desde 2022-11-12 18-21-25](https://user-images.githubusercontent.com/55156534/201499811-c05c2dc4-da70-4079-8940-4e75f918a5ff.png)
-
-# Programa 6 Actividad Actividad Blurring
-Tiempo de ejecución en SSH de Maquina Virtual:
-
-![image](https://user-images.githubusercontent.com/55156534/201500339-80f2d290-f1c2-4110-96f0-14dee84696fc.png)
-
-
-Tiempo de ejecución en mi computadora personal
-
-![image](https://user-images.githubusercontent.com/55156534/201500172-dd11849a-c9f6-46cc-846a-c65b2a400d98.png)
 
 
 
